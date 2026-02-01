@@ -1,0 +1,77 @@
+{
+  "name": "Arena Focus",
+  "description": "Optimized for arena ranking - continuous archer training for power, limited gathering",
+  "training": {
+    "enabled": true,
+    "strategy": 1,
+    "train_infantry": false,
+    "train_cavalry": false,
+    "train_archer": true,
+    "train_max_quantity": true,
+    "use_resource_bags": false,
+    "use_speedups": false
+  },
+  "gathering": {
+    "enabled": true,
+    "max_marches": 1,
+    "min_gather_level": 8,
+    "max_gather_level": 8,
+    "prefer_alliance_territory": true,
+    "food_priority": 1,
+    "wood_priority": 2,
+    "iron_priority": 3,
+    "stone_priority": 4,
+    "gather_gems": false,
+    "auto_recall_on_attack": true
+  },
+  "building": {
+    "enabled": true,
+    "strategy": 1,
+    "focus_building_id": 301,
+    "use_resource_bags": true,
+    "use_speedups": false,
+    "prioritize_castle": true,
+    "prioritize_resource_buildings": false,
+    "prioritize_military_buildings": true
+  },
+  "research": {
+    "enabled": true,
+    "economy": false,
+    "military": true,
+    "development": true,
+    "use_speedups": false,
+    "use_resource_bags": true
+  },
+  "auto_claim": {
+    "daily_tasks": true,
+    "vip_chest": true,
+    "free_chest": true,
+    "daily_quests": true,
+    "chapter_quests": true,
+    "growth_quests": true,
+    "radar_claim": true,
+    "online_rewards": true,
+    "alliance_gifts": true,
+    "all_event_rewards": true
+  },
+  "arena": {
+    "enabled": true,
+    "only_attack_weaker": true,
+    "power_ratio": 1.0,
+    "use_free_challenges": true,
+    "buy_challenges": true,
+    "max_buy_challenges": 5,
+    "fight_delay_seconds": 5
+  },
+  "alliance": {
+    "auto_help": true,
+    "auto_donate": false,
+    "auto_join_rallies": false,
+    "auto_reinforce": false
+  },
+  "connection": {
+    "auto_connect": true,
+    "auto_reconnect": true,
+    "schedule_enabled": false
+  }
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Kingshot Manager Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=REPLACE_WITH_YOUR_USERNAME
+WorkingDirectory=/opt/kingshot-manager
+Environment="PATH=/opt/kingshot-manager/venv/bin"
+ExecStart=/opt/kingshot-manager/venv/bin/python app/telegram_bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

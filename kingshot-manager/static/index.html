@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingshot Manager</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Clash+Display:wght@500;700&display=swap');
+        
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-secondary: #111820;
+            --bg-tertiary: #1a2332;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #7c3aed;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border-color: #1f2937;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--accent-primary);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+        
+        .header-status {
+            display: inline-block;
+            margin-left: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--accent-success);
+        }
+        
+        /* Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar h2 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+        
+        .account-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .account-item {
+            background: var(--bg-tertiary);
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .account-item:hover {
+            background: #1f2937;
+            border-left-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+        
+        .account-item.selected {
+            background: #1f2937;
+            border-left-color: var(--accent-secondary);
+        }
+        
+        .account-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .account-info {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+        
+        .account-checkbox {
+            float: right;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-primary);
+        }
+        
+        .sidebar-actions {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .card-header {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        
+        .tab:hover {
+            color: var(--text-primary);
+        }
+        
+        .tab.active {
+            color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+        
+        .toggle-input {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: var(--bg-tertiary);
+            border-radius: 13px;
+            transition: background 0.3s;
+        }
+        
+        .toggle-input::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s;
+        }
+        
+        input[type="checkbox"]:checked + .toggle-input {
+            background: var(--accent-primary);
+        }
+        
+        input[type="checkbox"]:checked + .toggle-input::after {
+            left: 27px;
+            background: white;
+        }
+        
+        select, input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover {
+            background: #00b8db;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: #2d3748;
+            box-shadow: none;
+        }
+        
+        .btn-danger {
+            background: var(--accent-danger);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--accent-success);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+        }
+        
+        /* Priority Adjuster */
+        .priority-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .priority-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-primary);
+        }
+        
+        .priority-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            min-width: 30px;
+        }
+        
+        .priority-resource {
+            flex: 1;
+            font-weight: 600;
+        }
+        
+        .priority-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        /* Profile Cards */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .profile-card {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .profile-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+        
+        .profile-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-description {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Status Messages */
+        .status-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .status-message.show {
+            display: block;
+        }
+        
+        .status-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent-success);
+            color: var(--accent-success);
+        }
+        
+        .status-error {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--accent-danger);
+            color: var(--accent-danger);
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--bg-tertiary);
+            border-radius: 50%;
+            border-top-color: var(--accent-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚡ KINGSHOT MANAGER</h1>
+        <span class="header-status">● ONLINE</span>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h2>ACCOUNTS</h2>
+                <div class="account-list" id="accountList">
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                        <div class="loading"></div>
+                        <p style="margin-top: 1rem;">Loading accounts...</p>
+                    </div>
+                </div>
+                <div class="sidebar-actions">
+                    <button class="btn btn-small" onclick="selectAll()">SELECT ALL</button>
+                    <button class="btn btn-secondary btn-small" onclick="clearSelection()">CLEAR</button>
+                    <button class="btn btn-secondary btn-small" onclick="loadAccounts()">↻ REFRESH</button>
+                </div>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">
+                        Selected: <span id="selectedCount" style="color: var(--accent-primary); font-weight: 700;">0</span>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Status Message -->
+                <div id="statusMessage" class="status-message"></div>
+                
+                <!-- Quick Actions Card -->
+                <div class="card">
+                    <div class="card-header">QUICK ACTIONS</div>
+                    <div class="form-row">
+                        <button class="btn btn-success" onclick="toggleFeature('training', true)">🎯 ENABLE TRAINING</button>
+                        <button class="btn btn-danger" onclick="toggleFeature('training', false)">🛑 DISABLE TRAINING</button>
+                        <button class="btn btn-success" onclick="toggleFeature('gathering', true)">🌾 ENABLE GATHERING</button>
+                        <button class="btn btn-danger" onclick="toggleFeature('gathering', false)">🛑 DISABLE GATHERING</button>
+                    </div>
+                </div>
+                
+                <!-- Main Configuration Card -->
+                <div class="card">
+                    <div class="card-header">CONFIGURATION</div>
+                    
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchTab('training')">Training</button>
+                        <button class="tab" onclick="switchTab('gathering')">Gathering</button>
+                        <button class="tab" onclick="switchTab('autoclaim')">Auto-Claim</button>
+                        <button class="tab" onclick="switchTab('profiles')">Profiles</button>
+                    </div>
+                    
+                    <!-- Training Tab -->
+                    <div id="training" class="tab-content active">
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="trainEnabled" hidden checked>
+                                <span class="toggle-input"></span>
+                                <span class="form-label">Enable Training</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Training Strategy</label>
+                                <select id="trainStrategy">
+                                    <option value="0">Promote Troops</option>
+                                    <option value="1" selected>Train Highest Available</option>
+                                    <option value="2">Target Specific Tier</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" id="targetTierGroup" style="display: none;">
+                                <label class="form-label">Target Tier</label>
+                                <input type="number" id="targetTier" min="1" max="10" value="1">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Troop Types</label>
+                            <div class="form-row">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="trainInfantry" hidden checked>
+                                    <span class="toggle-input"></span>
+                                    <span>Infantry</span>
+                                </label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="trainCavalry" hidden checked>
+                                    <span class="toggle-input"></span>
+                                    <span>Cavalry</span>
+                                </label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="trainArcher" hidden checked>
+                                    <span class="toggle-input"></span>
+                                    <span>Archer</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="trainMaxQuantity" hidden checked>
+                                <span class="toggle-input"></span>
+                                <span>Train Max Quantity</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="useResourceBags" hidden>
+                                <span class="toggle-input"></span>
+                                <span>Use Resource Bags</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="useSpeedups" hidden>
+                                <span class="toggle-input"></span>
+                                <span>Use Speedups</span>
+                            </label>
+                        </div>
+                        
+                        <button class="btn" onclick="applyTrainingSettings()" style="margin-top: 1.5rem;">APPLY TRAINING SETTINGS</button>
+                    </div>
+                    
+                    <!-- Gathering Tab -->
+                    <div id="gathering" class="tab-content">
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="gatherEnabled" hidden checked>
+                                <span class="toggle-input"></span>
+                                <span class="form-label">Enable Gathering</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Max Marches</label>
+                                <input type="number" id="maxMarches" min="1" max="5" value="3">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Min Level</label>
+                                <input type="number" id="minGatherLevel" min="1" max="10" value="7">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Max Level</label>
+                                <input type="number" id="maxGatherLevel" min="1" max="10" value="8">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Resource Priority (Drag to Reorder)</label>
+                            <div class="priority-list" id="priorityList">
+                                <div class="priority-item" draggable="true" data-resource="food">
+                                    <span class="priority-number">1</span>
+                                    <span class="priority-resource">🌾 Food</span>
+                                    <div class="priority-controls">
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, -1)">↑</button>
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, 1)">↓</button>
+                                    </div>
+                                </div>
+                                <div class="priority-item" draggable="true" data-resource="wood">
+                                    <span class="priority-number">2</span>
+                                    <span class="priority-resource">🪵 Wood</span>
+                                    <div class="priority-controls">
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, -1)">↑</button>
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, 1)">↓</button>
+                                    </div>
+                                </div>
+                                <div class="priority-item" draggable="true" data-resource="iron">
+                                    <span class="priority-number">3</span>
+                                    <span class="priority-resource">⚒️ Iron</span>
+                                    <div class="priority-controls">
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, -1)">↑</button>
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, 1)">↓</button>
+                                    </div>
+                                </div>
+                                <div class="priority-item" draggable="true" data-resource="stone">
+                                    <span class="priority-number">4</span>
+                                    <span class="priority-resource">🪨 Stone</span>
+                                    <div class="priority-controls">
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, -1)">↑</button>
+                                        <button class="btn btn-small btn-secondary" onclick="movePriority(this, 1)">↓</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="preferAlliance" hidden checked>
+                                <span class="toggle-input"></span>
+                                <span>Prefer Alliance Territory</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoRecall" hidden checked>
+                                <span class="toggle-input"></span>
+                                <span>Auto-Recall on Attack</span>
+                            </label>
+                        </div>
+                        
+                        <button class="btn" onclick="applyGatheringSettings()" style="margin-top: 1.5rem;">APPLY GATHERING SETTINGS</button>
+                    </div>
+                    
+                    <!-- Auto-Claim Tab -->
+                    <div id="autoclaim" class="tab-content">
+                        <div class="form-group">
+                            <label class="form-label">Toggle Auto-Claim Features</label>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                                <button class="btn btn-success btn-small" onclick="toggleAutoClaim('radar', true)">✓ Radar</button>
+                                <button class="btn btn-danger btn-small" onclick="toggleAutoClaim('radar', false)">✗ Radar</button>
+                                <button class="btn btn-success btn-small" onclick="toggleAutoClaim('online_rewards', true)">✓ Online Rewards</button>
+                                <button class="btn btn-danger btn-small" onclick="toggleAutoClaim('online_rewards', false)">✗ Online Rewards</button>
+                                <button class="btn btn-success btn-small" onclick="toggleAutoClaim('daily_tasks', true)">✓ Daily Tasks</button>
+                                <button class="btn btn-danger btn-small" onclick="toggleAutoClaim('daily_tasks', false)">✗ Daily Tasks</button>
+                                <button class="btn btn-success btn-small" onclick="toggleAutoClaim('vip_chest', true)">✓ VIP Chest</button>
+                                <button class="btn btn-danger btn-small" onclick="toggleAutoClaim('vip_chest', false)">✗ VIP Chest</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profiles Tab -->
+                    <div id="profiles" class="tab-content">
+                        <div class="form-group">
+                            <label class="form-label">Built-in Profiles</label>
+                            <div class="profile-grid" id="builtinProfiles">
+                                <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                    <div class="loading"></div>
+                                    <p style="margin-top: 1rem;">Loading profiles...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 2rem;">
+                            <label class="form-label">Custom Profiles</label>
+                            <div class="profile-grid" id="customProfiles"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Configuration
+        const API_BASE = '/api';
+        const AUTH = btoa('admin:changeme123'); // Base64 encode username:password
+        
+        let accounts = [];
+        let selectedAccounts = new Set();
+        
+        // API Helper
+        async function apiRequest(endpoint, method = 'GET', body = null) {
+            const options = {
+                method,
+                headers: {
+                    'Authorization': `Basic ${AUTH}`,
+                    'Content-Type': 'application/json'
+                }
+            };
+            
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return await response.json();
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+        
+        // Load accounts
+        async function loadAccounts() {
+            try {
+                accounts = await apiRequest('/accounts');
+                renderAccounts();
+            } catch (error) {
+                console.error('Failed to load accounts:', error);
+            }
+        }
+        
+        // Render accounts
+        function renderAccounts() {
+            const list = document.getElementById('accountList');
+            
+            if (accounts.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No accounts found</p>';
+                return;
+            }
+            
+            list.innerHTML = accounts.map(acc => `
+                <div class="account-item ${selectedAccounts.has(acc.uid) ? 'selected' : ''}" onclick="toggleAccount(${acc.uid})">
+                    <input type="checkbox" class="account-checkbox" ${selectedAccounts.has(acc.uid) ? 'checked' : ''} onchange="event.stopPropagation(); toggleAccount(${acc.uid})">
+                    <div class="account-name">${acc.name}</div>
+                    <div class="account-info">
+                        ${acc.alliance ? `[${acc.alliance}] ` : ''}${(acc.power / 1000000).toFixed(1)}M · C${acc.castle_level}
+                    </div>
+                </div>
+            `).join('');
+            
+            updateSelectedCount();
+        }
+        
+        // Toggle account selection
+        function toggleAccount(uid) {
+            if (selectedAccounts.has(uid)) {
+                selectedAccounts.delete(uid);
+            } else {
+                selectedAccounts.add(uid);
+            }
+            renderAccounts();
+        }
+        
+        // Select all
+        function selectAll() {
+            accounts.forEach(acc => selectedAccounts.add(acc.uid));
+            renderAccounts();
+        }
+        
+        // Clear selection
+        function clearSelection() {
+            selectedAccounts.clear();
+            renderAccounts();
+        }
+        
+        // Update selected count
+        function updateSelectedCount() {
+            document.getElementById('selectedCount').textContent = selectedAccounts.size;
+        }
+        
+        // Show status message
+        function showStatus(message, type = 'success') {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.className = `status-message status-${type} show`;
+            statusEl.textContent = message;
+            setTimeout(() => statusEl.classList.remove('show'), 5000);
+        }
+        
+        // Switch tab
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+        
+        // Toggle feature (quick action)
+        async function toggleFeature(feature, enabled) {
+            if (selectedAccounts.size === 0) {
+                showStatus('Please select at least one account', 'error');
+                return;
+            }
+            
+            try {
+                await apiRequest(`/${feature}/toggle`, 'POST', {
+                    account_uids: Array.from(selectedAccounts),
+                    enabled
+                });
+                showStatus(`${feature} ${enabled ? 'enabled' : 'disabled'} for ${selectedAccounts.size} account(s)`, 'success');
+            } catch (error) {
+                console.error(`Failed to toggle ${feature}:`, error);
+            }
+        }
+        
+        // Apply training settings
+        async function applyTrainingSettings() {
+            if (selectedAccounts.size === 0) {
+                showStatus('Please select at least one account', 'error');
+                return;
+            }
+            
+            const settings = {
+                enabled: document.getElementById('trainEnabled').checked,
+                strategy: parseInt(document.getElementById('trainStrategy').value),
+                train_infantry: document.getElementById('trainInfantry').checked,
+                train_cavalry: document.getElementById('trainCavalry').checked,
+                train_archer: document.getElementById('trainArcher').checked,
+                train_max_quantity: document.getElementById('trainMaxQuantity').checked,
+                use_resource_bags: document.getElementById('useResourceBags').checked,
+                use_speedups: document.getElementById('useSpeedups').checked
+            };
+            
+            if (settings.strategy === 2) {
+                settings.target_tier = parseInt(document.getElementById('targetTier').value);
+            }
+            
+            try {
+                await apiRequest('/training/update', 'POST', {
+                    account_uids: Array.from(selectedAccounts),
+                    settings
+                });
+                showStatus(`Training settings applied to ${selectedAccounts.size} account(s)`, 'success');
+            } catch (error) {
+                console.error('Failed to apply training settings:', error);
+            }
+        }
+        
+        // Apply gathering settings
+        async function applyGatheringSettings() {
+            if (selectedAccounts.size === 0) {
+                showStatus('Please select at least one account', 'error');
+                return;
+            }
+            
+            const priorities = Array.from(document.querySelectorAll('.priority-item')).reduce((acc, item, index) => {
+                acc[item.dataset.resource + '_priority'] = index + 1;
+                return acc;
+            }, {});
+            
+            const settings = {
+                enabled: document.getElementById('gatherEnabled').checked,
+                max_marches: parseInt(document.getElementById('maxMarches').value),
+                min_gather_level: parseInt(document.getElementById('minGatherLevel').value),
+                max_gather_level: parseInt(document.getElementById('maxGatherLevel').value),
+                prefer_alliance_territory: document.getElementById('preferAlliance').checked,
+                auto_recall_on_attack: document.getElementById('autoRecall').checked,
+                ...priorities
+            };
+            
+            try {
+                await apiRequest('/gathering/update', 'POST', {
+                    account_uids: Array.from(selectedAccounts),
+                    settings
+                });
+                showStatus(`Gathering settings applied to ${selectedAccounts.size} account(s)`, 'success');
+            } catch (error) {
+                console.error('Failed to apply gathering settings:', error);
+            }
+        }
+        
+        // Toggle auto-claim
+        async function toggleAutoClaim(category, enabled) {
+            if (selectedAccounts.size === 0) {
+                showStatus('Please select at least one account', 'error');
+                return;
+            }
+            
+            try {
+                await apiRequest('/autoclaim/toggle', 'POST', {
+                    account_uids: Array.from(selectedAccounts),
+                    category,
+                    enabled
+                });
+                showStatus(`Auto-claim ${category} ${enabled ? 'enabled' : 'disabled'}`, 'success');
+            } catch (error) {
+                console.error('Failed to toggle auto-claim:', error);
+            }
+        }
+        
+        // Move priority
+        function movePriority(button, direction) {
+            const item = button.closest('.priority-item');
+            const list = item.parentElement;
+            const items = Array.from(list.children);
+            const index = items.indexOf(item);
+            
+            if (direction === -1 && index > 0) {
+                list.insertBefore(item, items[index - 1]);
+            } else if (direction === 1 && index < items.length - 1) {
+                list.insertBefore(items[index + 1], item);
+            }
+            
+            updatePriorityNumbers();
+        }
+        
+        // Update priority numbers
+        function updatePriorityNumbers() {
+            document.querySelectorAll('.priority-item').forEach((item, index) => {
+                item.querySelector('.priority-number').textContent = index + 1;
+            });
+        }
+        
+        // Load profiles
+        async function loadProfiles() {
+            try {
+                const profiles = await apiRequest('/profiles');
+                renderProfiles(profiles);
+            } catch (error) {
+                console.error('Failed to load profiles:', error);
+            }
+        }
+        
+        // Render profiles
+        function renderProfiles(profiles) {
+            const builtinEl = document.getElementById('builtinProfiles');
+            const customEl = document.getElementById('customProfiles');
+            
+            builtinEl.innerHTML = profiles.builtin.map(p => `
+                <div class="profile-card" onclick="applyProfile('${p.name}')">
+                    <div class="profile-name">${p.name}</div>
+                    <div class="profile-description">${p.description}</div>
+                </div>
+            `).join('');
+            
+            customEl.innerHTML = profiles.custom.length > 0
+                ? profiles.custom.map(p => `
+                    <div class="profile-card" onclick="applyProfile('${p.name}', true)">
+                        <div class="profile-name">${p.name}</div>
+                        <div class="profile-description">${p.description}</div>
+                    </div>
+                `).join('')
+                : '<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No custom profiles</p>';
+        }
+        
+        // Apply profile
+        async function applyProfile(name, custom = false) {
+            if (selectedAccounts.size === 0) {
+                showStatus('Please select at least one account', 'error');
+                return;
+            }
+            
+            try {
+                await apiRequest(`/profiles/${encodeURIComponent(name)}/apply`, 'POST', {
+                    account_uids: Array.from(selectedAccounts)
+                });
+                showStatus(`Profile "${name}" applied to ${selectedAccounts.size} account(s)`, 'success');
+            } catch (error) {
+                console.error('Failed to apply profile:', error);
+            }
+        }
+        
+        // Training strategy change handler
+        document.getElementById('trainStrategy').addEventListener('change', function() {
+            const targetTierGroup = document.getElementById('targetTierGroup');
+            targetTierGroup.style.display = this.value === '2' ? 'block' : 'none';
+        });
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAccounts();
+            loadProfiles();
+        });
+    </script>
+</body>
+</html>

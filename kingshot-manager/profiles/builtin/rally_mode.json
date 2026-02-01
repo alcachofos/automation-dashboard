@@ -1,0 +1,69 @@
+{
+  "name": "Rally Mode",
+  "description": "Optimized for alliance activities - rally participation, reinforcement, no gathering to keep troops ready",
+  "training": {
+    "enabled": true,
+    "strategy": 1,
+    "train_infantry": true,
+    "train_cavalry": true,
+    "train_archer": true,
+    "train_max_quantity": true,
+    "use_resource_bags": true,
+    "use_speedups": false
+  },
+  "gathering": {
+    "enabled": false,
+    "max_marches": 0,
+    "auto_recall_on_attack": true
+  },
+  "building": {
+    "enabled": true,
+    "strategy": 1,
+    "focus_building_id": 301,
+    "use_resource_bags": true,
+    "use_speedups": false,
+    "prioritize_castle": true,
+    "prioritize_resource_buildings": false,
+    "prioritize_military_buildings": true
+  },
+  "research": {
+    "enabled": true,
+    "economy": false,
+    "military": true,
+    "development": true,
+    "use_speedups": false,
+    "use_resource_bags": true
+  },
+  "auto_claim": {
+    "daily_tasks": true,
+    "vip_chest": true,
+    "free_chest": true,
+    "daily_quests": true,
+    "chapter_quests": true,
+    "growth_quests": true,
+    "radar_claim": true,
+    "online_rewards": true,
+    "alliance_gifts": true,
+    "all_event_rewards": true
+  },
+  "arena": {
+    "enabled": true,
+    "only_attack_weaker": true,
+    "power_ratio": 0.9,
+    "use_free_challenges": true,
+    "buy_challenges": false
+  },
+  "alliance": {
+    "auto_help": true,
+    "auto_donate": true,
+    "max_donation_per_day": 2000000,
+    "auto_join_rallies": true,
+    "rally_duration_hours": 8,
+    "auto_reinforce": true
+  },
+  "connection": {
+    "auto_connect": true,
+    "auto_reconnect": true,
+    "schedule_enabled": false
+  }
+}

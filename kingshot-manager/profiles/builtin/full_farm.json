@@ -1,0 +1,75 @@
+{
+  "name": "Full Farm Mode",
+  "description": "Maximum resource farming - all gathering enabled, training on highest tier, building prioritized",
+  "training": {
+    "enabled": true,
+    "strategy": 1,
+    "train_infantry": true,
+    "train_cavalry": true,
+    "train_archer": true,
+    "train_max_quantity": true,
+    "use_resource_bags": false,
+    "use_speedups": false
+  },
+  "gathering": {
+    "enabled": true,
+    "max_marches": 3,
+    "min_gather_level": 7,
+    "max_gather_level": 8,
+    "prefer_alliance_territory": true,
+    "food_priority": 1,
+    "wood_priority": 2,
+    "iron_priority": 3,
+    "stone_priority": 4,
+    "gather_gems": false,
+    "auto_recall_on_attack": true
+  },
+  "building": {
+    "enabled": true,
+    "strategy": 2,
+    "focus_building_id": 301,
+    "use_resource_bags": true,
+    "use_speedups": false,
+    "prioritize_castle": true,
+    "prioritize_resource_buildings": true,
+    "prioritize_military_buildings": false
+  },
+  "research": {
+    "enabled": true,
+    "economy": true,
+    "military": false,
+    "development": true,
+    "use_speedups": false,
+    "use_resource_bags": true
+  },
+  "auto_claim": {
+    "daily_tasks": true,
+    "vip_chest": true,
+    "free_chest": true,
+    "daily_quests": true,
+    "chapter_quests": true,
+    "growth_quests": true,
+    "radar_claim": true,
+    "online_rewards": true,
+    "alliance_gifts": true,
+    "all_event_rewards": true
+  },
+  "arena": {
+    "enabled": false,
+    "only_attack_weaker": true,
+    "power_ratio": 1.0,
+    "use_free_challenges": true,
+    "buy_challenges": false
+  },
+  "alliance": {
+    "auto_help": true,
+    "auto_donate": false,
+    "auto_join_rallies": false,
+    "auto_reinforce": false
+  },
+  "connection": {
+    "auto_connect": true,
+    "auto_reconnect": true,
+    "schedule_enabled": false
+  }
+}

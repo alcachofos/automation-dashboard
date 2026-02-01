@@ -1,0 +1,15 @@
+[Unit]
+Description=Kingshot Manager Web Server
+After=network.target
+
+[Service]
+Type=simple
+User=REPLACE_WITH_YOUR_USERNAME
+WorkingDirectory=/opt/kingshot-manager
+Environment="PATH=/opt/kingshot-manager/venv/bin"
+ExecStart=/opt/kingshot-manager/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+# Kingshot Manager Configuration
+
+# Server Settings
+HOST: "0.0.0.0"
+PORT: 8080
+DEBUG: false
+
+# File Paths
+ACCOUNTS_PATH: "/mnt/kingshot/accounts"
+PROFILES_PATH: "/opt/kingshot-manager/profiles"
+BACKUPS_PATH: "/opt/kingshot-manager/backups"
+
+# Telegram Bot
+TELEGRAM_BOT_TOKEN: "YOUR_BOT_TOKEN_HERE"  # Get from @BotFather
+TELEGRAM_ADMIN_ID: "YOUR_TELEGRAM_USER_ID"  # Get from @userinfobot
+
+# Windows VM SMB Mount
+SMB_HOST: "192.168.122.6"
+SMB_SHARE: "KingshotBot"
+SMB_USERNAME: "admin"
+SMB_PASSWORD: "sinGapore2314"
+SMB_MOUNT_POINT: "/mnt/kingshot"
+
+# Backup Settings
+MAX_BACKUPS: 30
+AUTO_BACKUP_BEFORE_CHANGES: true
+
+# Web Interface
+SITE_TITLE: "Kingshot Bot Manager"
+SITE_URL: "https://kingshot.vernaumier.com"
